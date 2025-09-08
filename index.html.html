@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطوير الذات: كيف تتجنب التلاعب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F5F5DC;
+            color: #36454F;
+        }
+        .main-content {
+            margin-right: 250px;
+        }
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            background-color: #36454F;
+            color: #F5F5DC;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            z-index: 50;
+            overflow-y: auto;
+        }
+        .sidebar-link {
+            transition: all 0.2s ease-in-out;
+            border-right: 3px solid transparent;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: rgba(245, 245, 220, 0.1);
+            color: #D4AF37;
+            border-right-color: #D4AF37;
+            transform: translateX(-5px);
+        }
+        .card {
+            background-color: #FFF8E7;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .card-icon {
+            font-size: 3rem;
+            color: #D4AF37;
+        }
+        .section-separator {
+            border-top: 2px solid #D4AF37;
+            width: 100px;
+            margin: 2rem auto;
+        }
+        .gemini-feature-btn {
+            background-color: #D4AF37;
+            color: #36454F;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background-color 0.2s ease;
+        }
+        .gemini-feature-btn:hover {
+            background-color: #C19A2B;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 2rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation-name: animatetop;
+            animation-duration: 0.4s;
+            color: #36454F;
+        }
+        @keyframes animatetop {
+            from {top:-300px; opacity:0}
+            to {top:0; opacity:1}
+        }
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover, .close-btn:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+            color: #D4AF37;
+        }
+        .analysis-output {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #FFF8E7;
+            border-radius: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                margin-right: 0;
+            }
+            .sidebar {
+                right: -250px;
+            }
+            .sidebar.open {
+                right: 0;
+            }
+            .menu-button {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+
+    <button id="menu-button" class="menu-button hidden fixed top-4 right-4 z-50 p-2 rounded-md md:hidden" style="background-color: #36454F;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color:#D4AF37;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+    </button>
+    
+    <nav id="sidebar" class="sidebar">
+        <h2 class="text-2xl font-bold mb-8 text-center border-b-2 pb-4" style="border-color: #D4AF37;">فهرس الدليل</h2>
+        <ul class="space-y-4">
+            <li><a href="#welcome" class="sidebar-link block p-3 rounded-r-lg">مقدمة</a></li>
+            <li><a href="#incel" class="sidebar-link block p-3 rounded-r-lg">اعترافات شخصية</a></li>
+            <li><a href="#michael" class="sidebar-link block p-3 rounded-r-lg">قصة مايكل</a></li>
+            <li><a href="#misandry" class="sidebar-link block p-3 rounded-r-lg">فقاعة كراهية الرجال</a></li>
+            <li><a href="#manipulated_man" class="sidebar-link block p-3 rounded-r-lg">الرجل المتلاعب به</a></li>
+            <li><a href="#authors_intro" class="sidebar-link block p-3 rounded-r-lg">مقدمة المؤلف</a></li>
+            <li><a href="#slaves_happiness" class="sidebar-link block p-3 rounded-r-lg">سعادة العبد</a></li>
+            <li><a href="#what_is_man" class="sidebar-link block p-3 rounded-r-lg">ما هو الرجل؟ وما هي المرأة؟</a></li>
+            <li><a href="#womans_horizon" class="sidebar-link block p-3 rounded-r-lg">أفق المرأة</a></li>
+            <li><a href="#fair_sex" class="sidebar-link block p-3 rounded-r-lg">الجنس العادل</a></li>
+            <li><a href="#universe_male" class="sidebar-link block p-3 rounded-r-lg">الكون ذكر</a></li>
+            <li><a href="#stupidity_divine" class="sidebar-link block p-3 rounded-r-lg">غباء المرأة يجعله إلهية</a></li>
+            <li><a href="#self_abasement" class="sidebar-link block p-3 rounded-r-lg">التلاعب من خلال التواضع</a></li>
+            <li><a href="#dictionary" class="sidebar-link block p-3 rounded-r-lg">معجم</a></li>
+            <li><a href="#no_feelings" class="sidebar-link block p-3 rounded-r-lg">النساء لا يملكن مشاعر</a></li>
+            <li><a href="#sex_as_reward" class="sidebar-link block p-3 rounded-r-lg">الجنس كمكافأة</a></li>
+            <li><a href="#female_libido" class="sidebar-link block p-3 rounded-r-lg">الرغبة الجنسية للإناث</a></li>
+            <li><a href="#bluff_manipulation" class="sidebar-link block p-3 rounded-r-lg">التلاعب بالخداع</a></li>
+            <li><a href="#commercial_prayers" class="sidebar-link block p-3 rounded-r-lg">الصلوات التجارية</a></li>
+            <li><a href="#self_conditioning" class="sidebar-link block p-3 rounded-r-lg">التكييف الذاتي</a></li>
+            <li><a href="#children_hostages" class="sidebar-link block p-3 rounded-r-lg">الأطفال كرهائن</a></li>
+            <li><a href="#doormat" class="sidebar-link block p-3 rounded-r-lg">لا تكن سجادة</a></li>
+            <li><a href="#femininity_mask" class="sidebar-link block p-3 rounded-r-lg">قناع الأنوثة</a></li>
+            <li><a href="#financial_literacy" class="sidebar-link block p-3 rounded-r-lg">الوعي المالي</a></li>
+            <li><a href="#debt_repayment" class="sidebar-link block p-3 rounded-r-lg">سداد الديون</a></li>
+            <li><a href="#final_conclusion" class="sidebar-link block p-3 rounded-r-lg">خاتمة</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <main class="container mx-auto p-6 md:p-12">
+
+            <section id="welcome" class="text-center min-h-screen flex flex-col justify-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4" style="color: #36454F;">تطـوير الـذات</h1>
+                <h2 class="text-3xl md:text-5xl font-bold mb-8" style="color: #D4AF37;">كـيف تتـجنب التـلاعب</h2>
+                <p class="max-w-3xl mx-auto text-lg md:text-xl leading-relaxed">
+                    التلاعب ليس مجرد حيلة، بل هو استراتيجية مصممة لاختراق نقاط ضعفك النفسية. الرجل الذي يقع فريسة للتلاعب ليس ساذجًا، بل غالبًا ما يكون مفتقرًا للوعي الذاتي. هذه الرحلة ليست عن تعلم كيف "تتجنب التلاعب"، بل هي عن فهم عميق لـ "لماذا أنت عرضة للتلاعب؟". هذا الدليل ليس مصممًا ليربت على كتفك، بل ليركل وعيك إلى الحقيقة. هذا ليس مجرد قراءة، بل هو مرآة تعكس نقاط ضعفك، ويوضح لك كيف تكسر القيود التي فرضها الآخرون عليك.
+                </p>
+            </section>
+
+            <div class="section-separator"></div>
+
+            <section id="incel" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">اعترافات شخصية: من العزلة إلى القوة</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                     <p class="text-lg leading-loose flex-1">
+                        هذه ليست قصة بكاء، بل هي درس قاسٍ. الرجل **"الإنْسِل" (Incel)** ليس مجرد شخص وحيد، بل هو رجل تحطمت قيمته الذاتية بسبب الرفض المتكرر. هذا الرفض يولد غضباً وشعوراً بالمرارة. وهذا الشعور بالمرارة هو الذي يجعل الرجل عرضة لأسوأ أشكال التلاعب. 
+                        <br><br>
+                        **الحقيقة المرة:** المجتمع يخبرك أن تكون لطيفًا ومهذبًا، لكن الواقع يظهر أن هذه الصفات وحدها لا تجعلك مرغوبًا فيه. عليك أن تتعلم كيف تكون قوياً، واثقاً، وقادراً على الدفاع عن نفسك. لا تنتظر الإذن من أحد لتكون رجلاً كاملاً. الرجل الذي لا يحظى باهتمام جنسي هو رجل لم يفهم قوانين السوق التنافسي، ويجب عليه أن يلوم نفسه فقط. إن جاذبية الرجل لا تُبنى على التوسل واللطف الزائد، بل على القوة، والهدف، والقيمة. **القيمة** هي عملتك الحقيقية في سوق العلاقات.
+                        <br><br>
+                        **الحل:** توقف عن التفكير في أنك ضحية. أنت لست ضحية، أنت مسؤول عن تطوير نفسك. ابدأ ببناء جسدك، واعمل على تحقيق أهدافك المهنية، واكتسب مهارات اجتماعية. لا تفعل هذا من أجل الآخرين، بل افعله من أجل نفسك. 
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">😔</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('incel')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="michael" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">قصة مايكل: الرجل الذي فقد نفسه</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🚶‍♂️</div>
+                    <p class="text-lg leading-loose flex-1">
+                        قصة مايكل هي قصة كل رجل يفقد نفسه في علاقة سامة. مايكل كان رجلاً ناجحاً وواثقاً، ولكنه سمح لشريكته بأن تتلاعب به عاطفيًا وماليًا. لقد فقد أصدقاءه، وعائلته، وماله، والأهم من ذلك، فقد قيمته الذاتية. لقد أصبح ظلًا للرجل الذي كان عليه. 
+                        <br><br>
+                        **الدرس القاسي:** التلاعب لا يأتي في صورة واضحة. يبدأ بتنازلات صغيرة: "فقط هذه المرة"، "افعل هذا من أجلي"، "لا تذهب مع أصدقائك، ابق معي". هذه التنازلات الصغيرة تتراكم حتى تفقد كل شيء. لا يوجد شخص عاقل يضحي بكرامته من أجل وهم الحب. **الرجل المتلاعب به** هو من يضع احتياجات الآخرين فوق احتياجاته الخاصة، ويصدق كذبة أن التضحية بالنفس هي دليل الحب الأسمى.
+                        <br><br>
+                        **الحل:** تعلم أن تقول "لا" منذ البداية. لا تخف من المواجهة. إذا رأيت أن العلاقة تستنزف منك أكثر مما تعطيك، فاعرف أن الوقت قد حان للمغادرة. **الاستثمار في علاقة سامة** هو أسوأ أنواع الاستثمار.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('michael')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="misandry" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">فقاعة كراهية الرجال: وهم المسؤولية الجماعية</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                     <p class="text-lg leading-loose flex-1">
+                        "فقاعة كراهية الرجال" هي وهم يخبرك بأنك مذنب لمجرد أنك رجل. إنها تيار ثقافي يلقي باللوم على الرجال في جميع المشاكل الاجتماعية، مما يجعلك تشعر بالمسؤولية عن أفعال لم ترتكبها. وهذا الشعور بالذنب هو الذي يجعل المتلاعبين يسيطرون عليك. 
+                        <br><br>
+                        **مثال على الفقاعة:** يلومون الرجال على مشاكل التحرش، دون ذكر أن هناك رجالًا يقعون ضحايا للاعتداء أيضًا. يلومون الرجال على "الذكورية السامة"، ولكنهم يتجاهلون أن الرجال هم من يبنون المجتمعات ويخوضون الحروب. هذه الفقاعة مصممة لكي تستنزف طاقتك وتكسر عزيمتك. إنها **خدعة نفسية** تجعلك تشعر بالذنب بشكل دائم، مما يجعلك سهل الانقياد.
+                        <br><br>
+                        **الحل:** لا تسمح لأحد أن يجعلك تشعر بالذنب لمجرد أنك رجل. كن فخوراً بذكورتك. كن رجلاً نبيلاً ومحترماً، ولكن لا تعتذر عن وجودك. **قيم نفسك بأفعالك، وليس بآراء الآخرين.**
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">🚫</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('misandry')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="manipulated_man" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الرجل المتلاعب به: ليس ضعيفًا، بل غافل</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🎭</div>
+                    <p class="text-lg leading-loose flex-1">
+                        هذا ليس وصفًا لشخص آخر، بل هو مرآة لك. الرجل الذي يتم التلاعب به ليس بالضرورة ضعيفًا جسديًا، بل هو ضعيف نفسيًا. إنه الرجل الذي يبحث عن موافقة الآخرين، ويتجنب المواجهة، ويخشى أن يكون وحيداً. إنه الرجل الذي يضحي بقيمته الذاتية من أجل علاقة. هذا هو **الرجل الذي يركض وراء قطار لا يتوقف له أبدًا.**
+                        <br><br>
+                        **علامات التحذير:**
+                        <br>
+                        - **الرغبة في الإرضاء:** أنت تفعل أشياء لا تريدها فقط لإرضاء الآخرين.
+                        <br>
+                        - **الخوف من المواجهة:** تتجنب الحديث عن المشاكل خوفاً من الغضب أو الرفض.
+                        <br>
+                        - **الافتقار للوعي الذاتي:** لا تعرف ما هي قيمك الحقيقية، وماذا تريد من الحياة.
+                        <br>
+                        - **تجاهل الإشارات الحمراء:** ترى علامات الخطر في العلاقة لكنك تتجاهلها على أمل أن تتحسن الأمور.
+                        <br><br>
+                        **الحل:** توقف عن كونك ورقة بلاستيكية. كن صخرة لا تتحرك. لا تشتري السلام الداخلي ببيع كرامتك.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('manipulated_man')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="authors_intro" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">مقدمة المؤلف: دعوة إلى الاستيقاظ</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        مقدمة المؤلف توضح أن هذا الكتاب ليس دليلاً للكراهية، بل هو دليل للوعي. إنه مصمم ليعطيك الأدوات التي تحتاجها لاستعادة السيطرة على حياتك. الرسالة بسيطة: أنت المسؤول عن سعادتك، وعن حمايتك لنفسك من الاستغلال. لا يوجد منقذ. أنت منقذ نفسك. هذا الكتاب لا يخبرك ما الذي يجب أن تفعله، بل يكشف لك الحقائق التي يجب أن تعرفها لكي تتخذ قراراتك بنفسك. إنه بمثابة **"الحبة الحمراء" (Red Pill)** التي تفتح عينيك على الواقع، على عكس **"الحبة الزرقاء" (Blue Pill)** التي تبقيك في جهل مريح. 
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">✍️</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('authors_intro')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="slaves_happiness" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">سعادة العبد: وهم السلام الزائف</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">⛓️</div>
+                    <p class="text-lg leading-loose flex-1">
+                        "سعادة العبد" هي الوهم الذي تعيشه عندما تظن أن الخضوع يمنحك السلام. أنت تتنازل عن حريتك وكرامتك مقابل "هدوء" مزيف. هذا الهدوء هو مجرد صمت قبل العاصفة. عندما تستيقظ، ستجد أنك لا تملك شيئًا، وأنك فقدت نفسك. أنت مثل العبد الذي يضحك لأنه حصل على قليل من الطعام، بينما هو لا يملك حريته. 
+                        <br><br>
+                        **الحقيقة:** هذا النوع من السعادة هو مجرد **نكران ذات**. أنت لا تحل المشكلة، بل تؤجلها وتدفن رأسك في الرمال. هذا السلوك يؤدي إلى الاستياء الداخلي والانفجار في نهاية المطاف. إن الحرية الحقيقية تأتي من المواجهة ووضع الحدود، لا من الهروب والخضوع.
+                        <br><br>
+                        **الحل:** لا تقبل بالفتات. لا تستبدل حريتك وكرامتك من أجل سعادة زائفة. السعادة الحقيقية تأتي من القوة، والنزاهة، والاستقلال.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('slaves_happiness')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="what_is_man" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">ما هو الرجل؟ وما هي المرأة؟</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        هذا ليس سؤالًا فلسفيًا، بل هو سؤال بقاء.
+                        <br>
+                        **الرجل:** هو القوة، الحماية، الهدف. هو من يواجه التحديات، يبني، ويحمي. 
+                        <br>
+                        **المرأة:** هي الحياة، الجمال، العاطفة. هي من تدعم، تحتضن، وتهتم. 
+                        <br><br>
+                        **الحقيقة القاسية:** عندما يتجاهل الرجل دوره، ويحاول أن يكون "لطيفًا" و"خاضعًا" بشكل مفرط، فإنه يفقد جاذبيته. عندما تحاول المرأة أن تكون "رجلاً" بشكل مفرط، فإنها تفقد أنوثتها. فهم هذه الأدوار هو مفتاح علاقة متوازنة. **الجاذبية لا تتواجد في التشابه، بل في التكامل.**
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">🚻</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('what_is_man')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="womans_horizon" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">أفق المرأة: التركيز على العلاقات والأمان</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🔭</div>
+                    <p class="text-lg leading-loose flex-1">
+                        أفق المرأة غالبًا ما يكون مركّزًا على ما هو شخصي وعاطفي: العلاقات، العائلة، والأمان. أفق الرجل غالبًا ما يكون أوسع: الأهداف، الإنجازات، بناء المستقبل. هذا ليس عيبًا، بل اختلاف جوهري. 
+                        <br><br>
+                        **المشكلة:** عندما لا تفهم هذا الاختلاف، قد تظن أن شريكتك لا تدعم أهدافك الكبيرة، بينما هي قد لا تفهم لماذا هي مهمة بالنسبة لك. لا تتوقع من شخص أن يفكر بمنطقية في أمور تهمه عاطفياً فقط. **المرأة ترى العالم من خلال شبكة من العلاقات، بينما الرجل يراه من خلال تسلسل هرمي من الأهداف.**
+                        <br><br>
+                        **الحل:** لا تتوقع منها أن تفكر مثلك. افهم أن أفقها مختلف، واعمل على بناء جسر من التواصل، لكن لا تضح بآفاقك الخاصة.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('womans_horizon')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="fair_sex" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الجنس العادل: قناع التفوق الأخلاقي</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        "الجنس العادل" هو مصطلح يضع المرأة في مكانة أخلاقية أعلى، مما يمنحها قوة غير متناسبة. هذا التصور هو أداة تلاعب خطيرة. إذا كنت تعتقد أن المرأة دائمًا على حق لأنها "الجنس العادل"، فإنك تفتح الباب على مصراعيه للتلاعب. هذه الفكرة مصممة لكي يمتلكوا الحق في أن يكونوا على خطأ. 
+                        <br><br>
+                        **الواقع:** هذا مجرد **تأطير اجتماعي**. إنها أداة لإنشاء ازدواجية في المعايير الأخلاقية، حيث يُتوقع من الرجل أن يكون "ملاكًا" بينما يُسمح للمرأة أن تكون "إنسانة". هذا يؤدي إلى وضع الرجل في موقع ضعف دائم، حيث يخشى أن يخطئ.
+                        <br><br>
+                        **الحل:** لا يوجد جنس "عادل" أو "غير عادل". هناك أفراد جيدون وأفراد سيئون. قيم الأفراد بناءً على أفعالهم، وليس على جنسهم.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">⚖️</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('fair_sex')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="universe_male" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الكون ذكر: طبيعة الوجود</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🌌</div>
+                    <p class="text-lg leading-loose flex-1">
+                        الكون يتوسع، يندفع، وينجز. هذه صفات "ذكورية" في جوهرها. هذا لا يقلل من قيمة الأنوثة، بل يؤكد أن الكون يحتاج إلى القوة والدافع للنمو. أنت كرجل، جزء من هذا الكون. أنت مصمم للإنجاز والتقدم. إن السعي الدائم للاكتشاف والبناء هو جوهر الرجولة. 
+                        <br><br>
+                        **الرابط:** هذا المفهوم لا يقتصر على الفضاء، بل ينطبق على كل جوانب الحياة. الاقتصاد ينمو، الشركات تبني، الحضارات تتقدم. كل هذا يتطلب طاقة ذكورية. عندما تفهم هذا، فإنك تفهم أن مهمتك هي أن تكون قوة دافعة في حياتك، وأن تتوقف عن أن تكون سلبياً.
+                        <br><br>
+                        **الحل:** احتضن طبيعتك الذكورية. كن مسؤولًا عن أفعالك. ابنِ، وادفع، وأنجز. هذه هي رسالتك في الحياة.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('universe_male')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="stupidity_divine" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">وهم البراءة: الغباء المصطنع كسلاح</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        بعض الرجال يقعون في فخ السذاجة المصطنعة. المرأة قد تتظاهر بالغباء أو البراءة لتثير شعورك بالحماية والسيطرة. أنت تظنها "إلهية" و"بريئة"، بينما هي تتلاعب بك. هذه ليست براءة، بل هي استراتيجية للسيطرة. 
+                        <br><br>
+                        **مثال على التلاعب:** "يا إلهي، لا أستطيع تغيير إطار السيارة، هل يمكنك مساعدتي؟" عندما تكون قادرة على ذلك. هذا ليس غباءً، بل هو عملية ابتزاز عاطفي للحصول على ما تريد. **هذا التلاعب يعتمد على غريزة الرجل في الحماية.** المتلاعب يعلم أن الرجل يرى نفسه كمنقذ، ويستغل هذه الغريزة لصالحه.
+                        <br><br>
+                        **الحل:** لا تقع في هذا الفخ. كن واقعيًا. الشخص الذي يحتاج إلى منقذ طوال الوقت ليس شريكًا، بل عبئًا.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">😇</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('stupidity_divine')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="self_abasement" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">التلاعب من خلال التواضع: قناع الضعف</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        التواضع المصطنع هو قناع يرتديه المتلاعبون. يتظاهرون بالضعف أو عدم المعرفة لإثارة شفقتك وحمايتك. في الحقيقة، هم يعرفون تماماً ما يفعلون. 
+                        <br><br>
+                        **مثال:** "أنا لا أعرف كيف أقوم بهذا الأمر، هل يمكنك فعله لي؟" في حين أنهم قادرون تماماً. هذه محاولة للتهرب من المسؤولية وإلقاء العبء عليك. **إن التواضع الزائف هو أداة للسيطرة السلبية.** المتلاعب يجعلك تشعر بالذنب إذا لم تساعده، حتى لو كان قادراً على مساعدة نفسه.
+                        <br><br>
+                        **الحل:** كن حذرًا من هذا التواضع المزيف. لا تكن "المنقذ" الدائم. شجعهم على القيام بالأمور بأنفسهم. لا أحد يملك الحق في استغلال طيبتك.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">🙏</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('self_abasement')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+
+            <div class="section-separator"></div>
+            
+            <section id="dictionary" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">معجم: مصطلحات يجب أن تعرفها</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">📚</div>
+                    <p class="text-lg leading-loose flex-1">
+                        **"Red Pill" (الحبة الحمراء)**: مصطلح يشير إلى الوعي بالديناميكيات الاجتماعية والعلاقاتية التي يراها المؤلف على أنها غير عادلة أو خادعة للرجال. إنها حالة **الاستيقاظ الذهني** التي تكشف الحقائق المخفية.
+                        <br>
+                        **"Blue Pill" (الحبة الزرقاء)**: الحالة التي يكون فيها الرجل غافلاً عن هذه الحقائق، ويعتقد في الأساطير الرومانسية التي يروج لها المجتمع. إنها حالة **الجهل المريح**.
+                        <br>
+                        **"Alpha Male" (الذكر ألفا)**: الرجل الذي يمتلك صفات القوة، القيادة، والثقة. إنه يفرض احترامه من خلال أفعاله وليس كلماته.
+                        <br>
+                        **"Beta Male" (الذكر بيتا)**: الرجل الذي يفتقر إلى هذه الصفات، ويسعى إلى إرضاء الآخرين. إنه يخشى المواجهة ويسعى للحصول على القبول.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('dictionary')">
+                        ✨مولد الأفكار✨
+                    </button>
+                </div>
+            </section>
+
+            <div class="section-separator"></div>
+
+            <section id="no_feelings" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">المرأة لا تملك مشاعر: وهم العاطفة المفرطة</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        هذا العنوان ليس حرفيًا، بل هو استعارة. مشاعر المرأة ليست بالضرورة مبنية على المنطق أو الحقائق، بل يمكن أن تكون متقلبة. هذه التقلبات العاطفية يمكن أن تستخدم للتلاعب. 
+                        <br><br>
+                        **الحقيقة:** العاطفة قد تكون عابرة، لكن المنطق هو الذي يدوم. عندما تتخذ القرارات بناءً على العاطفة وحدها، فإنك تترك نفسك عرضة للتلاعب. المتلاعب يستخدم العاطفة كسلاح، لخلق دراما وتوتر عاطفي يجعلك تستسلم. **الدراما العاطفية** هي مجرد وسيلة للسيطرة.
+                        <br><br>
+                        **الحل:** لا تأخذ التقلبات العاطفية على محمل شخصي. لا تحاول أن تحل كل مشكلة عاطفية. كن صخرة، ليس بحيرة متقلبة.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">💔</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('no_feelings')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="sex_as_reward" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الجنس كمكافأة: نهاية الرومانسية</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🎁</div>
+                    <p class="text-lg leading-loose flex-1">
+                        عندما يُستخدم الجنس كمكافأة، فإن العلاقة تصبح مساومة. أنت تفعل شيئًا لكي تحصل على مكافأة. هذا ليس حبًا، بل هو تلاعب. أنت تُعامل كأداة، وليس كشريك. **هذه العملية تجعل العلاقة قائمة على التبادل التجاري وليس على الحب غير المشروط.** 
+                        <br><br>
+                        **الحل:** لا تسمح بأن يكون الجنس أداة مساومة. كن واضحًا بشأن توقعاتك. الجنس يجب أن يكون تعبيرًا عن الحب، لا أداة للسيطرة.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('sex_as_reward')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="female_libido" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الرغبة الجنسية للإناث: فهم مختلف</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        الرغبة الجنسية لدى الإناث تختلف عن الرغبة الجنسية لدى الذكور. هذا ليس سراً، لكن الكثير من الرجال يتجاهلونه. فهم هذه الاختلافات هو مفتاح لعلاقة جنسية مرضية لكلا الطرفين. **الرغبة الجنسية الأنثوية غالبًا ما تكون استجابة، وليست دافعًا.** هذا يعني أنها قد تحتاج إلى شعور بالأمان العاطفي والارتباط قبل أن تظهر الرغبة. 
+                        <br><br>
+                        **الحل:** لا تفترض أن شريكك يفكر مثلك. تواصل معها، وافهم ما الذي يجعلها سعيدة.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">🔥</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('female_libido')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="bluff_manipulation" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">التلاعب بالخداع: قناع القوة</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🃏</div>
+                    <p class="text-lg leading-loose flex-1">
+                        الخداع هو فن التظاهر بأنك تمتلك قوة أو معرفة لا تمتلكها. بعض الأشخاص يتظاهرون بالثقة للحصول على ما يريدون منك. 
+                        <br><br>
+                        **مثال:** شخص يصرخ في وجهك ويعمل "دراما" للحصول على ما يريد. في الحقيقة، هذا السلوك دليل على ضعفه، وليس قوته. لا تنخدع بالتمثيل. **الصراخ هو وسيلة لتعويض نقص القوة الحقيقية.** عندما لا يستطيع الشخص الفوز بالمنطق، فإنه يحاول الفوز بالصوت العالي.
+                        <br><br>
+                        **الحل:** لا تستسلم للضغط. إذا رأيت شخصًا يحاول ترهيبك، فكن هادئًا وقاطعًا.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('bluff_manipulation')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+
+            <div class="section-separator"></div>
+            
+            <section id="commercial_prayers" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الصلوات التجارية: التلاعب بالإيمان</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        التلاعب بالدين أو الروحانية هو أحد أخطر أشكال التلاعب. شخص ما قد يتظاهر بالتقوى أو يستخدم المعتقدات الدينية لجعل الفرضيات تبدو صحيحة. 
+                        <br><br>
+                        **مثال:** "إذا كنت تحب الله حقًا، فستفعل هذا من أجلي." **هذا هو استغلال لأساسيات إيمانك.** إنها محاولة لخلط الإيمان الشخصي بالرغبات الدنيوية.
+                        <br><br>
+                        **الحل:** لا تسمح لأحد أن يستخدم إيمانك ضدك. الدين هو علاقة شخصية بينك وبين الله.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">💰</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('commercial_prayers')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="self_conditioning" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">التكييف الذاتي: السجن الذي تبنيه بنفسك</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🧘‍♀️</div>
+                    <p class="text-lg leading-loose flex-1">
+                        التكييف الذاتي يحدث عندما تبدأ في تصديق الأكاذيب التي يقولها الآخرون عنك. أنت تتبنى أفكارهم وتتصرف بناءً عليها. 
+                        <br><br>
+                        **مثال:** إذا كان شريكك يخبرك باستمرار أنك "غير عاطفي"، فقد تبدأ في تصديق ذلك والتصرف بناءً عليه. أنت تصبح الشخص الذي يريدون أن تكونه. **هذه العملية تحولك إلى أداة في يد الآخرين.** إنهم يسيطرون عليك دون أن تدرك ذلك.
+                        <br><br>
+                        **الحل:** كن على وعي بأفكارك. تحدى الأفكار السلبية التي يتم زرعها فيك. لا تدع أحدًا يكتب قصة حياتك.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('self_conditioning')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+
+            <div class="section-separator"></div>
+            
+            <section id="children_hostages" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الأطفال كرهائن: التلاعب الأقصى</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        هذا هو أخطر أشكال التلاعب. عندما يستخدم أحد الوالدين الأطفال للسيطرة على الوالد الآخر، فإنهم يدمرون حياة الأطفال. هذا هو الاستغلال المطلق للحب الأبوي. 
+                        <br><br>
+                        **مثال:** "إذا لم تفعل ما أريده، فلن ترى أطفالك مرة أخرى." **هذه جريمة نفسية.** إنها تستغل أعمق روابط الحب لديك للسيطرة عليك. إن الشخص الذي يستخدم طفلاً كسلاح هو شخص لا يستحق ثقتك.
+                        <br><br>
+                        **الحل:** لا تستسلم لهذا الابتزاز. اطلب المساعدة القانونية. لا تسمح لأحد أن يستخدم أطفالك ضدك.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">👶</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('children_hostages')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="doormat" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">لا تكن سجادة: فن وضع الحدود</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">🛑</div>
+                    <p class="text-lg leading-loose flex-1">
+                        المجاملة المفرطة هي أسوأ عدو لك. أنت تُجامل على حساب سعادتك وكرامتك. هذا القسم مستوحى من فكرة **"لا تكن سجادة"**، وهي أن ترفض أن يدوس الناس على كرامتك.
+                        <br><br>
+                        **علامات أنك "سجادة":**
+                        <br>
+                        - **تجد صعوبة في قول "لا":** تخاف من الرفض أو الخلاف، فتوافق على كل شيء.
+                        - **تعتذر باستمرار:** تعتذر حتى عن أشياء ليست خطأك.
+                        - **تخشى التعبير عن رأيك:** تخاف من أن يختلف معك الآخرون، فتبقى صامتاً.
+                        - **تضع احتياجات الآخرين قبل احتياجاتك:** تشعر بالمسؤولية عن سعادة الجميع باستثناء نفسك.
+                        <br><br>
+                        **الخطر:** المجاملة المفرطة لا تجعلك محبوباً، بل تجعلك عرضة للاستغلال. الناس لا يحترمون من ليس لديه حدود. 
+                        <br><br>
+                        **الحل:**
+                        <br>
+                        1.  **ابدأ بوضع حدود صغيرة:** قل "لا" لطلب بسيط لا تريد القيام به.
+                        2.  **كن حازماً، وليس عدوانياً:** عبر عن رأيك بهدوء وثقة.
+                        3.  **توقف عن تبرير قراراتك:** لا تحتاج أن تشرح لماذا قلت "لا".
+                        4.  **تذكر قيمتك الذاتية:** قيمتك لا تعتمد على مدى إرضائك للآخرين.
+                        5.  **افهم الفرق بين التضحية والالتزام:** التضحية في العلاقة هي أن تقدم شيئًا من أجلكما معًا. أن تكون "سجادة" هو أن تقدم كل شيء من أجل الآخر فقط.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('doormat')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+            
+            <section id="femininity_mask" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">قناع الأنوثة: السلاح السري</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        الأنوثة يمكن أن تكون قناعًا لإخفاء سلوكيات سلبية. المتلاعب يستخدم هذا القناع لإثارة شعورك بالحماية والدفاع عنها. 
+                        <br><br>
+                        **الحقيقة:** الجمال لا يعني النزاهة. المظهر الخارجي يمكن أن يخدع. **هذه الظاهرة تسمى "جمالية العدالة"، حيث نميل إلى الاعتقاد بأن الأشخاص الجميلين هم بالضرورة جيدون وأخلاقيون.** المتلاعب يستغل هذا التحيز الفطري.
+                        <br><br>
+                        **الحل:** لا تنخدع بالمظاهر. انظر إلى الأفعال، وليس الكلمات أو المظهر.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">🎭</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('femininity_mask')">
+                        ✨حلل موقفًا شخصيًا✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="financial_literacy" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">الوعي المالي: أساس الاستقلال</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="text-7xl" style="color: #D4AF37;">📈</div>
+                    <p class="text-lg leading-loose flex-1">
+                        الاستقلال المالي هو جزء أساسي من الاستقلال الذاتي. بدون وعي مالي، فإنك تصبح عرضة للتحكم والاستغلال. يرى المؤلف أن **"العلم المالي"** أمر بالغ الأهمية. 
+                        <br><br>
+                        **الدرس الأساسي:** الفقر المالي ليس مجرد نقص في المال، بل هو نقص في المعرفة المالية. أنت تحتاج إلى فهم كيفية كسب المال، وإنفاقه بحكمة، واستثماره بذكاء. إذا كنت لا تستطيع التحكم في أموالك، فستتحكم فيك الظروف. **المال يمنحك خيارات، والخيارات تمنحك الحرية.**
+                        <br><br>
+                        **الحل:** تعلم كيف تدير أموالك. كن مسؤولاً عن كل قرش تنفقه.
+                    </p>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('financial_literacy')">
+                        ✨مولد الأفكار✨
+                    </button>
+                </div>
+            </section>
+
+            <div class="section-separator"></div>
+
+            <section id="debt_repayment" class="py-16 md:py-24">
+                <h2 class="text-4xl font-bold text-center mb-12">سداد الديون: تحرير الذات</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <p class="text-lg leading-loose flex-1">
+                        الديون هي سجن. "سداد الديون" هو أهم خطوة نحو الاستقلال الحقيقي. عليك أن تضع خطة لسداد ديونك وأن تلتزم بها بصرامة. ركز على الديون ذات الفوائد العالية أولاً، ثم انتقل إلى الديون ذات الفوائد المنخفضة. لا تستثمر في "الكماليات" قبل أن تكون حراً من الديون.
+                        <br><br>
+                        **الحقيقة:** لا يوجد رجل حر وهو مدين. الدين هو سيدك، وأنت عبده. 
+                        <br><br>
+                        **الاستراتيجية:** اتبع استراتيجية **"كرة الثلج" (Snowball)** أو **"الانهيار الجليدي" (Avalanche)** لسداد الديون. كرة الثلج تركز على سداد أصغر الديون أولاً لزيادة الدافع، بينما الانهيار الجليدي يركز على سداد الديون ذات أعلى فائدة لتوفير المال على المدى الطويل. اختر الاستراتيجية التي تناسبك، وابدأ اليوم.
+                        <br><br>
+                        **الحل:** اعمل بجد للتخلص من جميع ديونك.
+                    </p>
+                    <div class="text-7xl" style="color: #D4AF37;">💸</div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="gemini-feature-btn" onclick="openModal('debt_repayment')">
+                        ✨مولد الأفكار✨
+                    </button>
+                </div>
+            </section>
+            
+            <div class="section-separator"></div>
+
+            <section id="final_conclusion" class="py-16 md:py-24 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold max-w-4xl mx-auto leading-snug">
+                    الخاتمة: طريقك إلى الحرية الحقيقية
+                </h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto mt-6">
+                    التحرر من التلاعب ليس هدفاً، بل هو رحلة مستمرة. هذا الدليل ليس مجرد كلمات، بل هو دعوة لكي تستيقظ من سباتك وتنظر إلى العالم بعين مختلفة. إن القوة لا تكمن في السيطرة على الآخرين، بل في السيطرة على نفسك. عندما تكون قوياً، وواثقاً، ومسؤولاً عن حياتك، لن يستطيع أحد أن يتلاعب بك. تذكر دائماً أن كرامتك ليست للبيع، وأن قيمتك الذاتية لا تحددها موافقة الآخرين. كن رجلاً نبيلاً وقوياً، ولا تكن أبداً "سجادة" يداس عليها. طريقك إلى الحرية يبدأ بقرار واحد: أن تحب وتحترم نفسك أولاً.
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal for Gemini Feature -->
+    <div id="geminiModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" class="text-2xl font-bold mb-4">تحليل الموقف</h3>
+            <textarea id="promptTextarea" class="w-full h-32 p-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="اكتب موقفًا أو سيناريو عاطفيًا لتحليله..."></textarea>
+            <div class="text-center mt-4">
+                <button id="geminiSubmitBtn" class="gemini-feature-btn" onclick="callGeminiAPI()">
+                    إرسال
+                </button>
+            </div>
+            <div id="loadingIndicator" class="loading-indicator mt-4">
+                <svg class="animate-spin h-5 w-5 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p>الذكاء الاصطناعي يفكر...</p>
+            </div>
+            <div id="geminiOutput" class="analysis-output hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const menuButton = document.getElementById('menu-button');
+            const mainContent = document.querySelector('.main-content');
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+            menuButton.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+            
+            mainContent.addEventListener('click', () => {
+                if(sidebar.classList.contains('open')){
+                    sidebar.classList.remove('open');
+                }
+            });
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const id = entry.target.getAttribute('id');
+                    const correspondingLink = document.querySelector(`.sidebar-link[href="#${id}"]`);
+
+                    if (entry.isIntersecting) {
+                        sidebarLinks.forEach(link => link.classList.remove('active'));
+                        if (correspondingLink) {
+                            correspondingLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section[id]').forEach(section => {
+                observer.observe(section);
+            });
+            
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if(targetSection){
+                         targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    if(sidebar.classList.contains('open')){
+                        sidebar.classList.remove('open');
+                    }
+                });
+            });
+        });
+
+        // Gemini API integration
+        const modal = document.getElementById('geminiModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const promptTextarea = document.getElementById('promptTextarea');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const geminiOutput = document.getElementById('geminiOutput');
+        let currentSection = '';
+
+        function openModal(section) {
+            currentSection = section;
+            modal.style.display = 'flex';
+            geminiOutput.classList.add('hidden');
+            geminiOutput.innerHTML = ''; // Clear previous output
+            promptTextarea.value = '';
+            
+            if (section.includes('financial') || section.includes('debt') || section.includes('dictionary')) {
+                modalTitle.innerText = 'مولد الأفكار✨';
+                promptTextarea.placeholder = 'اكتب مهارة أو هدفًا تود تحقيقه (مثال: تعلم الطبخ، بدء مشروع صغير)...';
+            } else {
+                modalTitle.innerText = 'تحليل الموقف✨';
+                promptTextarea.placeholder = 'اكتب موقفًا أو سيناريو عاطفيًا لتحليله...';
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        async function callGeminiAPI() {
+            const prompt = promptTextarea.value;
+            if (!prompt) return;
+
+            loadingIndicator.style.display = 'block';
+            geminiOutput.classList.add('hidden');
+            geminiOutput.innerHTML = '';
+
+            let systemPrompt = '';
+            let userPrompt = '';
+
+            if (currentSection.includes('financial') || currentSection.includes('debt') || currentSection.includes('dictionary')) {
+                systemPrompt = 'أنت مساعد ذكاء اصطناعي يساعد المستخدم على تحقيق أهدافه الشخصية. قم بإنشاء أفكار عملية وقابلة للتنفيذ لمساعدته على تطوير نفسه. قسم إجابتك إلى خطوات عملية ونقاط محددة.';
+                userPrompt = `أرغب في تطوير نفسي في هذا المجال: "${prompt}". قدم لي أفكارًا ونصائح عملية.`;
+            } else {
+                systemPrompt = 'أنت مساعد ذكاء اصطناعي متخصص في تحليل المواقف العاطفية وتقديم نصائح بناءة. حلل الموقف الذي يقدمه المستخدم من منظور تطوير الذات والحماية من التلاعب، وقدم نصيحة عملية.';
+                userPrompt = `حلل هذا الموقف: "${prompt}" وقدم نصيحة بناءة.`;
+            }
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    geminiOutput.innerHTML = text.replace(/\n/g, '<br>');
+                    geminiOutput.classList.remove('hidden');
+                } else {
+                    geminiOutput.innerHTML = '<p>عذرًا، لم أتمكن من تقديم تحليل في الوقت الحالي. يرجى المحاولة مرة أخرى.</p>';
+                    geminiOutput.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('API call failed:', error);
+                geminiOutput.innerHTML = '<p>حدث خطأ أثناء الاتصال بالذكاء الاصطناعي. يرجى التحقق من اتصالك بالإنترنت والمحاولة لاحقًا.</p>';
+                geminiOutput.classList.remove('hidden');
+            } finally {
+                loadingIndicator.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
